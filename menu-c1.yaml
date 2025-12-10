@@ -1,0 +1,74 @@
+# Path to the program that handles LCD printing
+lcd: /usr/local/bin/lcd
+# WiringPi numbers of the buttons (for the Odroid C1)
+button_down: 5
+button_select: 6
+# button press time in seconds
+button_debounce_time: 0.2
+# sample frequency in hertz
+button_sample_frequency: 10
+# output directory where to save scans
+output_directory: /media/aldebaran/scanner
+
+# leds (wiringPi numbers for the Odroid C1)
+leds: [ 21, 22, 23, 24, 11, 26, 27] 
+# scanner defaults
+orientation: portrait
+dpi: 300
+fmt: both
+concatenation: False
+
+
+menu:
+  - label: "Scan"
+    function: "scan_document"
+
+  - label: "Set orientation >"
+    children:
+      - label: "Portrait"
+        function: "set_orientation_portrait"
+      - label: "Landscape"
+        function: "set_orientation_landscape"
+      - label: "Back"
+        function: "go_back"
+  
+  - label: "Set concat >"
+    children:
+      - label: "Start concatenation"
+        function: "start_concat"
+      - label: "Stop concatenation"
+        function: "stop_concat"
+      - label: "Back"
+        function: "go_back"
+
+  - label: "Output subdir >"
+    function: "populate_output_subdirs"
+
+  - label: "Format >"
+    children:
+      - label: "Both JPG+PDF"
+        function: "set_format_both"
+      - label: "JPG only"
+        function: "set_format_jpg"
+      - label: "Back"
+        function: "go_back"
+
+  - label: "Set dpi >"
+    children:
+      - label: "150 dpi"
+        function: "set_dpi_150"
+      - label: "300 dpi"
+        function: "set_dpi_300"
+      - label: "600 dpi"
+        function: "set_dpi_600"
+      - label: "Back"
+        function: "go_back"
+
+  - label: "Reset USB"
+    program: "/usr/sbin/uhubctl -a cycle -l 2" 
+
+  - label: "Reboot"
+    program: "/sbin/reboot"
+
+  - label: "Power off"
+    program: "/sbin/poweroff"

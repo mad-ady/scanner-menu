@@ -1,0 +1,19 @@
+[Unit]
+Description=Update the LCD on start/stop
+DefaultDependencies=no
+After=local-fs.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+# Command to run on startup
+ExecStart=/bin/sh -c 'echo "Startup..." | /usr/local/bin/lcd 2>&1'
+
+# Command to run on shutdown
+ExecStop=/bin/sh -c 'echo "Shutdown..." | /usr/local/bin/lcd 2>&1'
+
+[Install]
+WantedBy=multi-user.target
+
