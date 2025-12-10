@@ -2,7 +2,7 @@
 Menu on a 16x2 LCD display to drive a scanner (running on an Odroid C1)
 
 # Intro
-This is some demo code that uses the (now-obsolete) Hardkernel LCD 16x2 board () together with an Odroid C1+ () - though other C-series Odroid boards can be easily adapted to work, to implement a menu system for driving an Epson (Perfection V19) desktop scanner.
+This is some demo code that uses the (now-obsolete) Hardkernel LCD 16x2 board (https://www.hardkernel.com/shop/16x2-lcd-io-shield/) together with an Odroid C1+ (https://www.hardkernel.com/shop/odroid-c1-2/) - though other C-series Odroid boards can be easily adapted to work, to implement a menu system for driving an Epson (Perfection V19) desktop scanner.
 
 The 16x2 board has a 16x2 LCD display, only 2 buttons, and a bunch of LEDs.
 
